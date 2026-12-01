@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tallinje från −1000 till 1000</title>
+<title>Tallinje från −10000 till 10000</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -13,6 +13,8 @@
     --btn-hover: #e6e8ec;
     --neg: #378ADD;
     --toggle: #185FA5;
+    --ptr: #534AB7;
+    --ptr-off: #534AB7;
     --pen: #0F6E56;
     --teal-fill: #E1F5EE; --teal-stroke: #0F6E56; --teal-text: #085041;
     --blue-fill: #E6F1FB; --blue-stroke: #185FA5; --blue-text: #0C447C;
@@ -24,6 +26,7 @@
       --border: #3a3f48;
       --btn-bg: #23262d;
       --btn-hover: #2e323b;
+      --ptr-off: #7F77DD;
       --pen: #5DCAA5;
       --teal-fill: #04342C; --teal-stroke: #5DCAA5; --teal-text: #9FE1CB;
       --blue-fill: #042C53; --blue-stroke: #85B7EB; --blue-text: #B5D4F4;
@@ -75,6 +78,8 @@
     background: var(--toggle); color: #fff; cursor: pointer;
   }
   .tg.off { background: transparent; color: var(--neg); border-color: var(--neg); }
+  .tg.tp { background: var(--ptr); border-color: var(--ptr); }
+  .tg.tp.off { background: transparent; color: var(--ptr-off); border-color: var(--ptr-off); }
   .tg .slash { display: none; }
   .tg.off .slash { display: inline; }
 
@@ -115,15 +120,30 @@
       <path id="p10" class="ink" fill="none" stroke-width="3"/>
       <g id="labels"></g>
     </g>
-    <g id="box" class="box teal">
-      <rect x="288" y="8" width="104" height="52" rx="6" stroke-width="1"/>
-      <text id="val" x="340" y="35" text-anchor="middle" dominant-baseline="central">0</text>
+    <g id="ptr">
+      <g id="box" class="box teal">
+        <rect x="280" y="8" width="120" height="52" rx="6" stroke-width="1"/>
+        <text id="val" x="340" y="35" text-anchor="middle" dominant-baseline="central">0</text>
+      </g>
+      <line class="arr" x1="340" y1="64" x2="340" y2="102" stroke-width="2" marker-end="url(#arrow)"/>
     </g>
-    <line class="arr" x1="340" y1="64" x2="340" y2="102" stroke-width="2" marker-end="url(#arrow)"/>
     <g id="drawing" style="transform:translateX(340px)"></g>
   </svg>
 
   <div class="row main">
+    <button class="nb" type="button" data-d="-1000">−1000</button>
+    <button class="nb" type="button" data-d="-100">−100</button>
+    <button class="nb" type="button" data-d="-25">−25</button>
+    <button class="nb" type="button" data-d="-10">−10</button>
+    <button class="nb" type="button" data-d="-1">−1</button>
+    <button class="nb" type="button" data-d="1">+1</button>
+    <button class="nb" type="button" data-d="10">+10</button>
+    <button class="nb" type="button" data-d="25">+25</button>
+    <button class="nb" type="button" data-d="100">+100</button>
+    <button class="nb" type="button" data-d="1000">+1000</button>
+  </div>
+
+  <div class="row draw">
     <button id="tg" class="tg" type="button" aria-pressed="true" aria-label="Visa eller dölj den negativa delen av tallinjen" title="Tänd eller släck den negativa delen">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/>
@@ -133,17 +153,14 @@
       </svg>
       <span>−</span>
     </button>
-    <button class="nb" type="button" data-d="-100">−100</button>
-    <button class="nb" type="button" data-d="-25">−25</button>
-    <button class="nb" type="button" data-d="-10">−10</button>
-    <button class="nb" type="button" data-d="-1">−1</button>
-    <button class="nb" type="button" data-d="1">+1</button>
-    <button class="nb" type="button" data-d="10">+10</button>
-    <button class="nb" type="button" data-d="25">+25</button>
-    <button class="nb" type="button" data-d="100">+100</button>
-  </div>
-
-  <div class="row draw">
+    <button id="tp" class="tg tp" type="button" aria-pressed="true" aria-label="Visa eller dölj pilen och rutan med talet" title="Tänd eller släck pilen och rutan">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/>
+        <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/>
+        <path class="slash" d="M3 3l18 18"/>
+      </svg>
+      <span>Pil</span>
+    </button>
     <button id="pen" class="pen" type="button" aria-pressed="false" title="Frys tallinjen och rita">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/>
@@ -164,11 +181,11 @@
 
 <script>
 (function () {
-  var U = 8.5, MIN = -1000, MAX = 1000, NS = 'http://www.w3.org/2000/svg';
+  var U = 8.5, MIN = -10000, MAX = 10000, NS = 'http://www.w3.org/2000/svg';
   function $(id) { return document.getElementById(id); }
-  var svg = $('nl'), line = $('line'), drawing = $('drawing'), val = $('val'), box = $('box'),
+  var svg = $('nl'), line = $('line'), drawing = $('drawing'), val = $('val'), box = $('box'), ptr = $('ptr'),
       axN = $('axN'), axP = $('axP'), labels = $('labels'),
-      tg = $('tg'), pen = $('pen'), penl = $('penl'), tools = $('tools');
+      tg = $('tg'), tp = $('tp'), pen = $('pen'), penl = $('penl'), tools = $('tools');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var v = 0, tgt = 0, raf = 0, cen = 1e9;
@@ -274,12 +291,21 @@
     while (strokes.length) { var s = strokes.pop(); s.parentNode.removeChild(s); }
   });
 
+  // Tänder och släcker den negativa delen av tallinjen.
   tg.addEventListener('click', function () {
     negOn = !negOn;
     tg.classList.toggle('off', !negOn);
     tg.setAttribute('aria-pressed', negOn ? 'true' : 'false');
     tgt = clamp(Math.round(tgt));
     animateTo(tgt);
+  });
+
+  // Tänder och släcker pilen och rutan med talet.
+  tp.addEventListener('click', function () {
+    var on = tp.getAttribute('aria-pressed') !== 'true';
+    tp.setAttribute('aria-pressed', on ? 'true' : 'false');
+    tp.classList.toggle('off', !on);
+    ptr.style.display = on ? '' : 'none';
   });
 
   // Punkter sparas i tallinjens egna koordinater, så ritningen följer med när linjen flyttas.
